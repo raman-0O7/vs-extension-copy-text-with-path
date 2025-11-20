@@ -1,0 +1,40 @@
+{
+	"name": "copy-with-path",
+	"displayName": "Copy With File Path",
+	"description": "Copies the selected text plus a clearly marked relative file path above it (Cmd/Ctrl+Shift+C).",
+	"version": "0.1.0",
+	"publisher": "your-name",
+	"engines": {
+		"vscode": "^1.80.0"
+	},
+	"activationEvents": [
+		"onCommand:copyWithPath.copy"
+	],
+	"main": "extension.js",
+	"contributes": {
+		"commands": [
+			{
+				"command": "copyWithPath.copy",
+				"title": "Copy With File Path"
+			}
+		],
+		"keybindings": [
+			{
+				"command": "copyWithPath.copy",
+				"key": "cmd+shift+c",
+				"when": "editorTextFocus && !editorReadonly && isMac"
+			},
+			{
+				"command": "copyWithPath.copy",
+				"key": "ctrl+shift+c",
+				"when": "editorTextFocus && !editorReadonly && !isMac"
+			}
+		]
+	},
+	"scripts": {
+		"compile": "echo 'No build step (JS extension)'",
+		"package": "vsce package"
+	},
+	"devDependencies": {},
+	"dependencies": {}
+}
