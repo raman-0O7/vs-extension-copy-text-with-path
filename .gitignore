@@ -1,0 +1,22 @@
+# Ignore compiled output
+/out/
+
+# Ignore node modules
+/node_modules/
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code settings
+.vscode/
+
+≥

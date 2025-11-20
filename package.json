@@ -1,16 +1,20 @@
 {
 	"name": "copy-with-path",
 	"displayName": "Copy With File Path",
-	"description": "Copies the selected text plus a clearly marked relative file path above it (Cmd/Ctrl+Shift+C).",
+	"description": "Copies selected text + file path (relative/absolute/both) above it.",
 	"version": "0.1.0",
-	"publisher": "your-name",
+	"publisher": "Raman kumar",
 	"engines": {
 		"vscode": "^1.80.0"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/raman-0O7/vs-extension-copy-text-with-path.git"
 	},
 	"activationEvents": [
 		"onCommand:copyWithPath.copy"
 	],
-	"main": "extension.js",
+	"main": "./out/extension.js",
 	"contributes": {
 		"commands": [
 			{
@@ -29,12 +33,42 @@
 				"key": "ctrl+shift+c",
 				"when": "editorTextFocus && !editorReadonly && !isMac"
 			}
-		]
+		],
+		"configuration": {
+			"type": "object",
+			"title": "Copy With Path settings",
+			"properties": {
+				"copyWithPath.pathType": {
+					"type": "string",
+					"enum": [
+						"relative",
+						"absolute",
+						"both"
+					],
+					"default": "relative",
+					"description": "Choose which path to include when copying: relative to workspace, absolute, or both."
+				},
+				"copyWithPath.markerStart": {
+					"type": "string",
+					"default": ":::FILE_PATH_START:::",
+					"description": "Marker that begins the file path block"
+				},
+				"copyWithPath.markerEnd": {
+					"type": "string",
+					"default": ":::FILE_PATH_END:::",
+					"description": "Marker that ends the file path block"
+				}
+			}
+		}
 	},
 	"scripts": {
-		"compile": "echo 'No build step (JS extension)'",
+		"compile": "tsc -p ./",
 		"package": "vsce package"
 	},
-	"devDependencies": {},
+	"devDependencies": {
+		"typescript": "^5.5.0",
+		"@types/node": "^20.0.0",
+		"@types/vscode": "^1.80.0"
+	},
 	"dependencies": {}
 }
